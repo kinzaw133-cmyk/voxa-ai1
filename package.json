@@ -1,0 +1,19 @@
+{
+  "name": "voxa-ai-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frontend assets for Voxa AI using React, Lucide React, and SweetAlert2",
+  "scripts": {
+    "build": "esbuild frontend/src/main.jsx --bundle --minify --outfile=static/dist/app.js",
+    "watch": "esbuild frontend/src/main.jsx --bundle --outfile=static/dist/app.js --watch"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sweetalert2": "^11.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.4"
+  }
+}
