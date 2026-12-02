@@ -971,13 +971,40 @@ export default function App({ openaiConfigured, openaiModel }) {
 
     return (
         <div className={`page-shell theme-${theme}`}>
-            {/* Floating 3D pastel spheres & dreamy lighting matching mockup */}
+            {/* Floating 3D pastel spheres & flowing wave shapes matching mockup */}
             <div className="ambient-blob blob-one" aria-hidden="true" />
             <div className="ambient-blob blob-two" aria-hidden="true" />
-            <div className="ambient-sphere sphere-left" aria-hidden="true" />
-            <div className="ambient-sphere sphere-right" aria-hidden="true" />
+            <div className="ambient-sphere sphere-top-left" aria-hidden="true" />
+            <div className="ambient-sphere sphere-bottom-left" aria-hidden="true" />
             <div className="ambient-sphere sphere-small" aria-hidden="true" />
-            <div className="bottom-wave-glow" aria-hidden="true" />
+            <div className="ambient-sphere sphere-right" aria-hidden="true" />
+            <svg
+                className="bottom-waves-svg"
+                viewBox="0 0 1440 260"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <defs>
+                    <linearGradient id="voxaWaveBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="var(--wave-back-1)" />
+                        <stop offset="50%" stopColor="var(--wave-back-2)" />
+                        <stop offset="100%" stopColor="var(--wave-back-3)" />
+                    </linearGradient>
+                    <linearGradient id="voxaWaveFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="var(--wave-front-1)" />
+                        <stop offset="52%" stopColor="var(--wave-front-2)" />
+                        <stop offset="100%" stopColor="var(--wave-front-3)" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M0,120 C210,30 410,165 690,195 C970,225 1190,75 1440,125 L1440,260 L0,260 Z"
+                    fill="url(#voxaWaveBack)"
+                />
+                <path
+                    d="M0,175 C250,85 450,235 760,225 C1070,215 1230,115 1440,165 L1440,260 L0,260 Z"
+                    fill="url(#voxaWaveFront)"
+                />
+            </svg>
 
             <div className="dashboard-container">
                 {/* Top Pill Header Bar */}

@@ -17,32 +17,56 @@
     --glass-well: rgba(239, 240, 250, 0.88);
     --glass-border: rgba(255, 255, 255, 0.94);
     --glass-shadow: 0 20px 50px rgba(109, 40, 217, 0.1);
-    --sphere-left-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(249, 168, 212, 0.55) 52%, rgba(196, 181, 253, 0.4));
-    --sphere-right-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.82), rgba(147, 197, 253, 0.52) 52%, rgba(196, 181, 253, 0.42));
-    --wave-bg: linear-gradient(90deg, rgba(249, 168, 212, 0.54) 0%, rgba(196, 181, 253, 0.56) 48%, rgba(147, 197, 253, 0.54) 100%);
+    --blob-left-bg: radial-gradient(circle, rgba(249, 168, 212, 0.5) 0%, rgba(196, 181, 253, 0.32) 65%, transparent 100%);
+    --blob-right-bg: radial-gradient(circle, rgba(147, 197, 253, 0.52) 0%, rgba(196, 181, 253, 0.32) 65%, transparent 100%);
+    --sphere-top-left-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.88) 0%, rgba(233, 213, 255, 0.78) 42%, rgba(167, 139, 250, 0.52) 82%, rgba(139, 92, 246, 0.42) 100%);
+    --sphere-bottom-left-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.86) 0%, rgba(251, 207, 232, 0.72) 45%, rgba(216, 180, 254, 0.48) 100%);
+    --sphere-right-bg: radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.82) 0%, rgba(191, 219, 254, 0.76) 42%, rgba(167, 139, 250, 0.54) 84%, rgba(124, 58, 237, 0.42) 100%);
+    --sphere-small-bg: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9) 0%, rgba(216, 180, 254, 0.82) 45%, rgba(139, 92, 246, 0.55) 100%);
+    --sphere-shadow: inset -10px -14px 28px rgba(109, 40, 217, 0.18), inset 8px 10px 22px rgba(255, 255, 255, 0.8), 0 18px 42px rgba(124, 58, 237, 0.16);
+    --wave-back-1: rgba(244, 180, 226, 0.44);
+    --wave-back-2: rgba(216, 180, 254, 0.46);
+    --wave-back-3: rgba(165, 206, 254, 0.48);
+    --wave-front-1: rgba(216, 180, 254, 0.46);
+    --wave-front-2: rgba(255, 255, 255, 0.65);
+    --wave-front-3: rgba(191, 219, 254, 0.48);
     --listen-bg: linear-gradient(135deg, #ede9fe, #e4ecff);
     --listen-border: rgba(139, 92, 246, 0.28);
 }
 
 [data-theme="pink"] {
-    --bg-gradient: linear-gradient(135deg, #fff0f7 0%, #fce7f3 48%, #f8e8ff 100%);
-    --ink-primary: #4a044e;
-    --ink-secondary: #831843;
-    --ink-muted: #8f5c7e;
-    --accent-main: #db2777;
-    --accent-grad: linear-gradient(135deg, #ec4899, #a855f7);
-    --orb-grad: radial-gradient(circle at 30% 25%, #fbcfe8 0%, #ec4899 48%, #a855f7 100%);
-    --orb-glow: rgba(236, 72, 153, 0.36);
-    --ring-tint: rgba(236, 72, 153, 0.24);
-    --glass-bg: rgba(255, 255, 255, 0.8);
-    --glass-well: rgba(253, 242, 248, 0.88);
-    --glass-border: rgba(255, 255, 255, 0.94);
-    --glass-shadow: 0 20px 50px rgba(219, 39, 119, 0.1);
-    --sphere-left-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.78), rgba(249, 168, 212, 0.52) 58%, rgba(244, 114, 182, 0.34));
-    --sphere-right-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), rgba(244, 114, 182, 0.4) 58%, rgba(196, 181, 253, 0.34));
-    --wave-bg: radial-gradient(ellipse at 50% 100%, rgba(249, 168, 212, 0.55) 0%, rgba(243, 232, 255, 0.35) 45%, transparent 75%);
+    --bg-gradient:
+        radial-gradient(circle at 12% 72%, rgba(253, 216, 234, 0.88) 0%, transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(233, 213, 255, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 52% 18%, rgba(255, 241, 247, 0.95) 0%, transparent 56%),
+        linear-gradient(135deg, #fff5f9 0%, #fde8f2 50%, #f5ebfc 100%);
+    --ink-primary: #2d1646;
+    --ink-secondary: #68246b;
+    --ink-muted: #845e8c;
+    --accent-main: #d95a9d;
+    --accent-grad: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+    --orb-grad: linear-gradient(135deg, #f9a8d4 0%, #ec6fb0 46%, #a78bfa 100%);
+    --orb-glow: rgba(236, 111, 176, 0.34);
+    --ring-tint: rgba(244, 114, 182, 0.26);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-well: rgba(252, 242, 248, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.96);
+    --glass-shadow: 0 20px 50px rgba(190, 24, 93, 0.09);
+    --blob-left-bg: radial-gradient(circle, rgba(251, 207, 232, 0.65) 0%, rgba(244, 114, 182, 0.25) 65%, transparent 100%);
+    --blob-right-bg: radial-gradient(circle, rgba(216, 180, 254, 0.56) 0%, rgba(249, 168, 212, 0.25) 65%, transparent 100%);
+    --sphere-top-left-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9) 0%, rgba(251, 207, 232, 0.82) 42%, rgba(244, 114, 182, 0.48) 82%, rgba(192, 132, 252, 0.42) 100%);
+    --sphere-bottom-left-bg: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.88) 0%, rgba(249, 168, 212, 0.72) 45%, rgba(216, 180, 254, 0.48) 100%);
+    --sphere-right-bg: radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.86) 0%, rgba(233, 213, 255, 0.82) 42%, rgba(192, 132, 252, 0.52) 84%, rgba(244, 114, 182, 0.4) 100%);
+    --sphere-small-bg: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(233, 213, 255, 0.84) 42%, rgba(192, 132, 252, 0.55) 100%);
+    --sphere-shadow: inset -10px -14px 26px rgba(168, 85, 247, 0.16), inset 8px 10px 22px rgba(255, 255, 255, 0.82), 0 18px 42px rgba(219, 39, 119, 0.14);
+    --wave-back-1: rgba(249, 168, 212, 0.48);
+    --wave-back-2: rgba(233, 213, 255, 0.46);
+    --wave-back-3: rgba(216, 180, 254, 0.48);
+    --wave-front-1: rgba(251, 207, 232, 0.5);
+    --wave-front-2: rgba(255, 255, 255, 0.68);
+    --wave-front-3: rgba(233, 213, 255, 0.48);
     --listen-bg: linear-gradient(135deg, #fce7f3, #f3e8ff);
-    --listen-border: rgba(236, 72, 153, 0.28);
+    --listen-border: rgba(236, 111, 176, 0.28);
 }
 
 * {
@@ -91,7 +115,7 @@ body {
     height: 420px;
     top: -120px;
     left: -100px;
-    background: var(--sphere-left-bg);
+    background: var(--blob-left-bg);
 }
 
 .blob-two {
@@ -99,7 +123,7 @@ body {
     height: 420px;
     top: 10%;
     right: -120px;
-    background: var(--sphere-right-bg);
+    background: var(--blob-right-bg);
 }
 
 .ambient-sphere {
@@ -107,45 +131,59 @@ body {
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.55), 0 18px 40px rgba(109, 40, 217, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    box-shadow: var(--sphere-shadow);
     backdrop-filter: blur(8px);
+    animation: sphere-drift 8s ease-in-out infinite;
 }
 
-.sphere-left {
-    width: 260px;
-    height: 260px;
-    left: -95px;
-    top: 15%;
-    background: var(--sphere-left-bg);
+.sphere-top-left {
+    width: 280px;
+    height: 280px;
+    left: -85px;
+    top: -45px;
+    background: var(--sphere-top-left-bg);
+}
+
+.sphere-bottom-left {
+    width: 240px;
+    height: 240px;
+    left: -90px;
+    bottom: 95px;
+    background: var(--sphere-bottom-left-bg);
+    animation-delay: 1.6s;
 }
 
 .sphere-right {
-    width: 240px;
-    height: 240px;
-    right: -85px;
-    bottom: 12%;
+    width: 300px;
+    height: 300px;
+    right: -115px;
+    top: 38%;
     background: var(--sphere-right-bg);
+    animation-delay: 2.6s;
 }
 
 .sphere-small {
-    width: 82px;
-    height: 82px;
+    width: 92px;
+    height: 92px;
     right: 6%;
-    top: 23%;
-    background: var(--sphere-right-bg);
+    top: 19%;
+    background: var(--sphere-small-bg);
+    animation-delay: 4.1s;
 }
 
-.bottom-wave-glow {
+@keyframes sphere-drift {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-10px) scale(1.03); }
+}
+
+.bottom-waves-svg {
     position: fixed;
-    left: -10%;
-    right: -10%;
-    bottom: -60px;
-    height: 220px;
-    border-radius: 52% 48% 0 0;
-    background: var(--wave-bg);
-    filter: blur(22px);
-    opacity: 0.75;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 235px;
     pointer-events: none;
     z-index: 0;
 }
@@ -362,6 +400,8 @@ body {
 
 .stage-card-sub {
     display: block;
+    width: fit-content;
+    text-align: left;
     font-size: 0.82rem;
     color: var(--ink-muted);
     margin-top: 1px;
