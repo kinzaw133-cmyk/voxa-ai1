@@ -95,11 +95,14 @@ def translate(request):
             status=400,
         )
 
+    enhance_voice = bool(payload.get("enhance_voice", True))
+
     try:
         result = translate_text(
             input_text,
             source_lang=source_lang,
             target_lang=target_lang,
+            enhance_voice=enhance_voice,
         )
     except TranslationBackendError as exc:
         return JsonResponse({"error": exc.message, "code": exc.code}, status=exc.status_code)

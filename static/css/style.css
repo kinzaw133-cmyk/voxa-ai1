@@ -813,6 +813,28 @@ body {
     background: rgba(167, 139, 250, 0.32);
 }
 
+.enhance-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--listen-border);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.enhance-pill-btn-on {
+    background: var(--listen-bg);
+    color: var(--ink-secondary);
+    border-color: var(--accent-main);
+    box-shadow: 0 4px 12px var(--ring-tint);
+}
+
 /* Bottom Divider, Tagline & Subtle Tool Drawer Triggers */
 .app-footer-block {
     width: 100%;

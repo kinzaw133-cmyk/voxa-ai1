@@ -18,6 +18,7 @@ from django.conf import settings
 from openai import OpenAI
 
 from .greetings_model import build_few_shot_examples_text, match_trained_greeting
+from .speech_service import clean_speech_transcript, format_for_natural_speech
 
 PLACEHOLDER_KEY = "your-openai-api-key"
 
@@ -159,14 +160,22 @@ def translate_text(
     text: str,
     source_lang: str = "ur",
     target_lang: str = "en",
+    enhance_voice: bool = True,
 ) -> dict:
     """
-    Preprocess text, check the trained bidirectional greeting vector model,
-    and otherwise delegate to OpenAI or the public translation backend.
+    Preprocess text, optionally run AI speech transcript cleanup & prosody
+    enhancement, check the trained bidirectional greeting vector model, and
+    otherwise delegate to OpenAI or the public translation backend.
     Never fabricates a fake translation if backends are unavailable.
     """
     prep = preprocess_text(text)
     cleaned = prep["normalized_text"]
+    enhancements = []
+
+    if enhance_voice:
+        transcript_res = clean_speech_transcript(cleaned, source_lang=source_lang)
+        cleaned = transcript_res["cleaned_text"]
+        enhancements.extend(transcript_res["applied"])
 
     greeting_match = match_trained_greeting(cleaned, source_lang=source_lang)
     if greeting_match:
@@ -190,18 +199,37 @@ def translate_text(
             )
         result = _translate_via_mymemory(cleaned, source_lang, target_lang)
 
-    urdu_text = cleaned if source_lang == "ur" else result["translated_text"]
-    english_text = result["translated_text"] if target_lang == "en" else cleaned
+    final_translated = result["translated_text"]
+    if enhance_voice:
+        # Preserve canonical short greeting strings; apply natural speech prosody for general phrases
+        use_ai_polish = result["mode"] != "trained_greetings" and is_openai_configured()
+        if result["mode"] != "trained_greetings":
+            speech_res = format_for_natural_speech(
+                final_translated,
+                target_lang=target_lang,
+                use_ai_polish=use_ai_polish,
+                api_key=settings.OPENAI_API_KEY,
+                model=settings.OPENAI_MODEL,
+            )
+            final_translated = speech_res["enhanced_text"]
+            enhancements.extend(speech_res["applied"])
+        else:
+            enhancements.append("canonical_greeting_prosody")
+
+    urdu_text = cleaned if source_lang == "ur" else final_translated
+    english_text = final_translated if target_lang == "en" else cleaned
 
     return {
         "source_lang": source_lang,
         "target_lang": target_lang,
         "source_text": cleaned,
-        "translated_text": result["translated_text"],
+        "translated_text": final_translated,
         "urdu_text": urdu_text,
         "english_text": english_text,
         "engine": result["engine"],
         "mode": result["mode"],
+        "voice_enhanced": enhance_voice,
+        "enhancements": enhancements,
         "pipeline": {
             "token_count": prep["token_count"],
             "char_count": prep["char_count"],

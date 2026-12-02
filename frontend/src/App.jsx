@@ -11,6 +11,7 @@ import {
     Sliders,
     Sparkles,
     Volume2,
+    Wand2,
     Zap,
 } from "lucide-react";
 import { SPEED_OPTIONS, TRAINED_GREETING_CARDS, TRANSLATIONS } from "./i18n";
@@ -88,6 +89,9 @@ export default function App({ openaiConfigured, openaiModel }) {
     const [speed, setSpeed] = useState(
         typeof initialPrefs.speed === "number" ? initialPrefs.speed : 1.0
     );
+    const [voiceEnhancer, setVoiceEnhancer] = useState(
+        typeof initialPrefs.voiceEnhancer === "boolean" ? initialPrefs.voiceEnhancer : true
+    );
     const [history, setHistory] = useState(() => loadSavedHistory());
 
     const [stageStates, setStageStates] = useState({
@@ -151,7 +155,8 @@ export default function App({ openaiConfigured, openaiModel }) {
             const stream = await navigator.mediaDevices.getUserMedia({
                 audio: {
                     echoCancellation: true,
-                    noiseSuppression: true,
+                    noiseSuppression: voiceEnhancer,
+                    autoGainControl: voiceEnhancer,
                 },
             });
             if (!recognitionRef.current) {
@@ -167,7 +172,33 @@ export default function App({ openaiConfigured, openaiModel }) {
             const analyser = ctx.createAnalyser();
             analyser.fftSize = 64;
             analyser.smoothingTimeConstant = 0.72;
-            source.connect(analyser);
+
+            if (voiceEnhancer) {
+                const highPass = ctx.createBiquadFilter();
+                highPass.type = "highpass";
+                highPass.frequency.value = 85;
+                highPass.Q.value = 0.7;
+
+                const clarityEq = ctx.createBiquadFilter();
+                clarityEq.type = "peaking";
+                clarityEq.frequency.value = 2500;
+                clarityEq.Q.value = 1.1;
+                clarityEq.gain.value = 4;
+
+                const compressor = ctx.createDynamicsCompressor();
+                compressor.threshold.value = -24;
+                compressor.knee.value = 18;
+                compressor.ratio.value = 4;
+                compressor.attack.value = 0.004;
+                compressor.release.value = 0.2;
+
+                source.connect(highPass);
+                highPass.connect(clarityEq);
+                clarityEq.connect(compressor);
+                compressor.connect(analyser);
+            } else {
+                source.connect(analyser);
+            }
 
             const dataArray = new Uint8Array(analyser.frequencyBinCount);
             let lastFrame = 0;
@@ -200,7 +231,7 @@ export default function App({ openaiConfigured, openaiModel }) {
         } catch {
             // SpeechRecognition still works without getUserMedia visual spectrum
         }
-    }, []);
+    }, [voiceEnhancer]);
 
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", theme);
@@ -259,12 +290,13 @@ export default function App({ openaiConfigured, openaiModel }) {
                     direction,
                     voiceUri: selectedVoiceUri,
                     speed,
+                    voiceEnhancer,
                 })
             );
         } catch {
             // Ignore storage errors
         }
-    }, [uiLang, theme, direction, selectedVoiceUri, speed]);
+    }, [uiLang, theme, direction, selectedVoiceUri, speed, voiceEnhancer]);
 
     useEffect(() => {
         return () => {
@@ -328,7 +360,7 @@ export default function App({ openaiConfigured, openaiModel }) {
                 utterance.lang = "en-US";
             }
             utterance.rate = Math.min(2.0, Math.max(0.5, chosenRate));
-            utterance.pitch = 1.0;
+            utterance.pitch = voiceEnhancer ? 1.04 : 1.0;
 
             utterance.onstart = () => {
                 setPlaybackState("speaking");
@@ -445,11 +477,13 @@ export default function App({ openaiConfigured, openaiModel }) {
                     enUtterance.lang = "en-US";
                 }
                 enUtterance.rate = Math.min(2.0, Math.max(0.5, speed));
+                enUtterance.pitch = voiceEnhancer ? 1.04 : 1.0;
 
                 const urUtterance = new SpeechSynthesisUtterance(urduToSpeak);
                 urUtterance.voice = urduVoice;
                 urUtterance.lang = urduVoice.lang || "ur-PK";
                 urUtterance.rate = Math.min(2.0, Math.max(0.5, speed));
+                urUtterance.pitch = voiceEnhancer ? 1.04 : 1.0;
 
                 enUtterance.onstart = () => {
                     setPlaybackState("speaking");
@@ -518,6 +552,7 @@ export default function App({ openaiConfigured, openaiModel }) {
                         text: inputVal,
                         source_lang: sourceLang,
                         target_lang: targetLang,
+                        enhance_voice: voiceEnhancer,
                     }),
                 });
 
@@ -594,6 +629,7 @@ export default function App({ openaiConfigured, openaiModel }) {
             selectedVoiceObj,
             selectedVoiceUri,
             speed,
+            voiceEnhancer,
             speakResultForDirection,
         ]
     );
@@ -906,6 +942,11 @@ export default function App({ openaiConfigured, openaiModel }) {
                 <div style="text-align:left; line-height:1.75; font-size:0.94rem;">
                     <div><strong>Theme:</strong> ${theme === "pink" ? "Pinkish Tone" : "Lavender Tone"}</div>
                     <div><strong>Direction:</strong> ${direction === "en-to-ur" ? "English → Urdu" : "Urdu → English"}</div>
+                    <div><strong>AI Voice Enhancer:</strong> ${
+                        voiceEnhancer
+                            ? "Active (85Hz noise filter, +4dB clarity EQ, compressor & speech prosody)"
+                            : "Off"
+                    }</div>
                     <div><strong>Trained Greetings:</strong> ${TRAINED_GREETING_CARDS.length} bidirectional phrases</div>
                     <div><strong>AI Backend:</strong> ${
                         openaiConfigured
@@ -1138,6 +1179,32 @@ export default function App({ openaiConfigured, openaiModel }) {
                             ))}
                         </select>
                     </div>
+
+                    <div className="quick-bar-divider" aria-hidden="true" />
+
+                    <button
+                        type="button"
+                        id="voice-enhancer-toggle"
+                        className={`enhance-pill-btn ${
+                            voiceEnhancer ? "enhance-pill-btn-on" : ""
+                        }`}
+                        onClick={() => {
+                            const next = !voiceEnhancer;
+                            setVoiceEnhancer(next);
+                            Toast.fire({
+                                icon: next ? "success" : "info",
+                                title: next
+                                    ? "AI Voice Enhancer active (noise cut + vocal clarity)"
+                                    : "AI Voice Enhancer off",
+                            });
+                        }}
+                        aria-pressed={voiceEnhancer}
+                    >
+                        <Wand2 size={14} />
+                        <span>
+                            {t.quickBarEnhance}: {voiceEnhancer ? "On" : "Off"}
+                        </span>
+                    </button>
                 </div>
 
                 {/* Bottom Waveform Divider & Tagline */}

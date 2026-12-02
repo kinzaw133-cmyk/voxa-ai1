@@ -6,6 +6,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .greetings_model import TRAINED_GREETINGS
+from .speech_service import clean_speech_transcript, format_for_natural_speech
 
 
 class HomePageTests(TestCase):
@@ -268,3 +269,37 @@ class ChatApiTests(TestCase):
         payload = response.json()
         self.assertEqual(payload["mode"], "openai")
         self.assertEqual(payload["reply"], "Test AI response")
+
+
+class VoiceEnhancerTests(TestCase):
+    def test_clean_speech_transcript_removes_fillers_and_stutters(self):
+        """Speech enhancer should strip filler words and consecutive duplicates."""
+        res = clean_speech_transcript("um hello hello", source_lang="en")
+        self.assertEqual(res["cleaned_text"], "Hello")
+        self.assertIn("filler_removal", res["applied"])
+        self.assertIn("stutter_cleanup", res["applied"])
+
+    def test_format_for_natural_speech_adds_cadence_punctuation(self):
+        """Voice enhancer should format spacing and terminal punctuation."""
+        res = format_for_natural_speech("good morning ,everyone", target_lang="en")
+        self.assertEqual(res["enhanced_text"], "Good morning, everyone.")
+        self.assertIn("sentence_intonation", res["applied"])
+
+    def test_translate_applies_voice_enhancer_to_stt_input(self):
+        """POST /api/translate/ with enhance_voice=True cleans fillers before matching."""
+        response = self.client.post(
+            reverse("assistant:translate"),
+            data=json.dumps(
+                {
+                    "text": "um thank you thank you",
+                    "source_lang": "en",
+                    "target_lang": "ur",
+                    "enhance_voice": True,
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertTrue(payload["voice_enhanced"])
+        self.assertEqual(payload["translated_text"], "شکریہ")
